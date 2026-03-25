@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mandy | @mandynorge | Herreklær — Candy, Candy!</title>
+<meta name="description" content="Mandy — herreklær i Sarpsborg. 50+ merker, håndplukket av Candyman. Patagonia, Barbour, Holzweiler, Sail Racing og flere.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Archivo:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital@1&display=swap" rel="stylesheet">
+<style>
+:root{
+  --green:#074B3B;--green-rgb:7,75,59;--green-light:#0a6b54;
+  --gold:#c8a96e;--gold-rgb:200,169,110;
+  --bg:#ffffff;--bg-off:#f7f7f5;--bg-dark:#0a0a0a;
+  --text:#111111;--text-mid:#555;--text-light:#999;
+  --border:rgba(0,0,0,.08);--border-light:rgba(0,0,0,.04);
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+::selection{background:var(--green);color:#fff}
+html{scroll-behavior:auto}
+body{background:var(--bg);color:var(--text);font-family:'Archivo',sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:'Space Grotesk',sans-serif}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+
+/* LOADER */
+#loader{position:fixed;inset:0;z-index:9999;background:#fff;display:flex;align-items:center;justify-content:center;transition:opacity .6s ease}
+.loader-content{text-align:center}
+.loader-logo svg{width:72px;height:auto}
+.loader-text{font-family:'Bebas Neue',sans-serif;font-size:1rem;letter-spacing:3px;color:var(--text-light);margin:20px 0 16px}
+.loader-bar-track{width:180px;height:2px;background:#eee;border-radius:2px;overflow:hidden;margin:0 auto}
+.loader-bar-fill{height:100%;width:0%;background:var(--green);transition:width .3s ease}
+
+/* PROGRESS */
+#scrollProgress{position:fixed;top:0;left:0;height:3px;width:0%;background:var(--green);z-index:10000;transition:width .1s linear}
+
+/* NAV */
+#navbar{position:fixed;top:12px;left:0;right:0;z-index:1000;transition:all .4s cubic-bezier(0.16,1,0.3,1)}
+.nav-inner{max-width:100%;margin:0 auto;padding:14px 32px;display:flex;justify-content:space-between;align-items:center;transition:all .4s cubic-bezier(0.16,1,0.3,1);background:rgba(10,10,10,.85);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-radius:100px;max-width:1200px;border:1px solid rgba(255,255,255,.06)}
+.nav-logo{display:flex;align-items:center;gap:10px}
+.nav-logo svg{width:34px;height:auto}
+.nav-logo span{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.1rem;color:#fff}
+.nav-links{display:flex;align-items:center;gap:24px}
+.nav-links a{color:rgba(255,255,255,.55);font-size:.88rem;font-weight:500;transition:color .3s}
+.nav-links a:hover{color:#fff}
+.nav-cta{background:var(--green)!important;color:#fff!important;padding:9px 22px!important;border-radius:10px;font-weight:600!important}
+#navbar.scrolled .nav-inner{max-width:900px;padding:10px 28px}
+
+/* HERO */
+#hero{position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;overflow:hidden;background:var(--bg)}
+.hero-bg-img{position:absolute;inset:0;background:url('mandy-store.jpg') center/cover no-repeat;opacity:.5}
+.hero-bg-gradient{position:absolute;inset:0;background:linear-gradient(to bottom,transparent 0%,rgba(255,255,255,.6) 70%,var(--bg) 100%)}
+.hero-content{position:relative;text-align:center;max-width:800px;padding:100px 32px 60px;z-index:2}
+/* CANDYMAN HELPER */
+.candy-helper{position:fixed;bottom:88px;right:24px;z-index:8999;pointer-events:none;transition:opacity .5s ease;opacity:1}
+.candy-helper.hidden{opacity:0;pointer-events:none}
+.candy-helper-text{position:absolute;bottom:80px;right:-10px;background:#fff;border:1px solid var(--border);border-radius:16px 16px 4px 16px;padding:12px 16px;font-size:.82rem;color:var(--text);box-shadow:0 6px 20px rgba(0,0,0,.07);max-width:200px;line-height:1.45;pointer-events:auto}
+.candy-helper-text strong{color:var(--green)}
+.candy-helper-arrow{position:absolute;bottom:8px;right:20px;width:80px;height:80px}
+.candy-helper-arrow svg{width:100%;height:100%;overflow:visible}
+.candy-helper-arrow path.trail{fill:none;stroke:var(--green);stroke-width:1.8;stroke-linecap:round;stroke-dasharray:300;stroke-dashoffset:300;animation:drawTrail 2.5s ease-out forwards}
+.candy-helper-arrow .arrowhead{offset-path:path("M25,2 C5,8 0,30 20,38 C42,47 58,20 38,18 C18,16 12,42 30,52 C48,62 62,70 58,82");offset-rotate:auto;offset-distance:0%;animation:moveHead 2.5s ease-out forwards}
+@keyframes drawTrail{from{stroke-dashoffset:300}to{stroke-dashoffset:0}}
+@keyframes moveHead{from{offset-distance:0%}to{offset-distance:100%}}
+.hero-title{font-family:'Oswald','Bebas Neue',sans-serif;font-size:clamp(4rem,12vw,9rem);font-weight:700;line-height:.92;letter-spacing:3px;text-transform:uppercase;color:var(--text);margin-bottom:24px}
+.hero-title .candy{color:var(--green);display:block}
+.hero-sub{font-size:clamp(1rem,2vw,1.15rem);color:var(--text-mid);max-width:480px;margin:0 auto 40px;line-height:1.65}
+.hero-buttons{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-bottom:48px}
+.btn{padding:14px 32px;border-radius:12px;font-weight:600;font-family:'Archivo',sans-serif;transition:all .3s ease;display:inline-block;font-size:.95rem}
+.btn-green{background:var(--green);color:#fff;box-shadow:0 4px 20px rgba(var(--green-rgb),.2)}
+.btn-green:hover{box-shadow:0 6px 28px rgba(var(--green-rgb),.35);transform:translateY(-2px)}
+.btn-outline{border:1.5px solid var(--text);color:var(--text);background:transparent}
+.btn-outline:hover{background:var(--text);color:#fff}
+.scroll-hint{display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--text-light);font-size:.78rem}
+.scroll-arrow{width:16px;height:16px;border-right:1.5px solid var(--text-light);border-bottom:1.5px solid var(--text-light);transform:rotate(45deg);animation:bounce 2s infinite}
+@keyframes bounce{0%,100%{transform:rotate(45deg) translateY(0)}50%{transform:rotate(45deg) translateY(6px)}}
+
+/* Hero accent */
+.hero-accent{margin:4px 0 28px}
+.hero-accent-text{font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(1rem,1.8vw,1.25rem);color:var(--gold);opacity:.7}
+
+/* SCROLL ANIMATION */
+.scroll-animation{height:450vh;position:relative;z-index:2;background:#f5f5f5}
+.scroll-fade-in{display:none}
+.scroll-fade-out{display:none}
+.scroll-sticky{position:sticky;top:0;height:100vh;width:100%;overflow:hidden}
+#frameCanvas{position:absolute;top:0;left:0}
+.annotation-card{position:absolute;bottom:8vh;left:5vw;max-width:340px;background:linear-gradient(135deg,rgba(7,75,59,.92),rgba(10,107,84,.88));border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-radius:18px;padding:24px 26px;opacity:0;transform:translateY(16px);transition:opacity .4s ease,transform .4s ease;pointer-events:none;z-index:10;box-shadow:0 8px 32px rgba(0,0,0,.18)}
+.annotation-card.visible{opacity:1;transform:translateY(0);pointer-events:auto}
+.card-number{font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--gold);margin-bottom:6px;font-weight:500}
+.card-title{font-size:1.05rem;margin-bottom:6px;font-weight:700;color:#fff}
+.card-desc{font-size:.85rem;color:rgba(255,255,255,.65);line-height:1.55}
+
+/* BRANDS */
+#brands{padding:64px 0;background:var(--bg);overflow:hidden}
+.brands-label{text-align:center;font-size:.72rem;text-transform:uppercase;letter-spacing:2px;color:var(--text-light);margin-bottom:32px;font-weight:500}
+.brands-track{display:flex;gap:48px;animation:bscroll 40s linear infinite;width:max-content;align-items:center}
+.brands-track:hover{animation-play-state:paused}
+.brand-logo{height:28px;opacity:.35;transition:opacity .3s;filter:grayscale(1);object-fit:contain}
+.brand-logo:hover{opacity:.8;filter:grayscale(0)}
+.brand-text{font-family:'Space Grotesk',sans-serif;font-size:.95rem;font-weight:700;color:var(--text);opacity:.2;letter-spacing:1px;white-space:nowrap;transition:opacity .3s}
+.brand-text:hover{opacity:.6}
+@keyframes bscroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* PRODUCTS */
+#products{background:var(--bg)}
+.section-pad{padding:100px 32px;max-width:1280px;margin:0 auto}
+.section-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(2rem,5vw,3rem);text-align:center;letter-spacing:2px;text-transform:uppercase;color:var(--text);margin-bottom:8px}
+.section-sub{text-align:center;color:var(--text-mid);font-size:.95rem;max-width:460px;margin:0 auto 48px;line-height:1.6}
+.product-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.product-card{border-radius:14px;overflow:hidden;transition:transform .3s ease;display:block;background:#fff}
+.product-card:hover{transform:translateY(-4px)}
+.product-card-img{width:100%;aspect-ratio:3/4;background:var(--bg-off);overflow:hidden;position:relative}
+.product-card-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.product-card:hover .product-card-img img{transform:scale(1.04)}
+.product-badge{position:absolute;top:10px;left:10px;background:var(--green);color:#fff;font-size:.68rem;font-weight:600;padding:4px 10px;border-radius:100px;font-family:'Space Grotesk',sans-serif}
+.product-badge.sale{background:#c44}
+.product-card-body{padding:14px 4px 8px}
+.product-brand{font-family:'JetBrains Mono',monospace;font-size:.62rem;color:var(--green);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:4px}
+.product-name{font-size:.88rem;font-weight:600;margin-bottom:4px;color:var(--text)}
+.product-price{font-size:.84rem;color:var(--text-mid)}
+.product-price .original{text-decoration:line-through;opacity:.5;margin-right:4px}
+.product-price .sale-price{color:#c44;font-weight:600}
+
+/* BOOKING — GREEN SECTION */
+#booking{background:var(--green);color:#fff;position:relative;overflow:hidden}
+#booking::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.06) 0%,transparent 50%,rgba(0,0,0,.1) 100%);pointer-events:none}
+#booking .section-title{color:#fff}
+#booking .section-sub{color:rgba(255,255,255,.6)}
+.booking-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1.1fr;gap:60px;align-items:center}
+.booking-img{width:100%;aspect-ratio:3/4;max-height:520px;border-radius:20px;overflow:hidden;border:1px solid rgba(255,255,255,.1)}
+.booking-img img{width:100%;height:100%;object-fit:cover}
+.booking-text h2{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.2rem,4.5vw,3.5rem);line-height:1;letter-spacing:2px;text-transform:uppercase;margin-bottom:16px}
+.booking-text>p{color:rgba(255,255,255,.7);line-height:1.7;margin-bottom:28px;font-size:1rem}
+.booking-features{list-style:none;margin-bottom:36px}
+.booking-features li{padding:6px 0;color:rgba(255,255,255,.65);font-size:.92rem;display:flex;align-items:center;gap:12px}
+.booking-features li::before{content:'';width:6px;height:6px;background:var(--gold);border-radius:50%;flex-shrink:0}
+.btn-white{background:#fff;color:var(--green);padding:16px 40px;border-radius:12px;font-weight:700;font-family:'Archivo',sans-serif;display:inline-block;transition:all .3s ease;font-size:1rem}
+.btn-white:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.15)}
+.booking-contact{margin-top:16px;font-size:.84rem;color:rgba(255,255,255,.5)}
+.booking-contact strong{color:#fff}
+
+/* INSTAGRAM */
+#instagram{background:var(--bg-off)}
+.insta-header{display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:48px;flex-wrap:wrap}
+.insta-handle{font-family:'JetBrains Mono',monospace;font-size:.95rem;color:var(--text-mid)}
+.insta-badge{font-size:.75rem;color:var(--green);background:rgba(var(--green-rgb),.08);padding:4px 12px;border-radius:100px;font-weight:600}
+.insta-reels{display:flex;gap:16px;max-width:1280px;margin:0 auto;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding:0 32px 16px;scrollbar-width:none}
+.insta-reels::-webkit-scrollbar{display:none}
+.insta-reel{flex:0 0 300px;scroll-snap-align:start;border-radius:14px;overflow:hidden;background:#fafafa;border:1px solid var(--border)}
+.insta-reel iframe{width:100%;height:480px;border:none}
+.insta-cta{text-align:center;margin-top:36px}
+.insta-cta a{color:var(--green);font-size:.9rem;font-weight:600;border-bottom:2px solid rgba(var(--green-rgb),.2);padding-bottom:2px;transition:border-color .3s}
+.insta-cta a:hover{border-color:var(--green)}
+
+/* SPECS */
+#specs{background:var(--bg)}
+.specs-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:40px;text-align:center}
+.spec-number{font-family:'Bebas Neue',sans-serif;font-size:3.5rem;display:block;color:var(--green);transition:opacity .3s}
+.spec-label{font-size:.85rem;color:var(--text-light);margin-top:4px;display:block}
+
+/* REVIEWS */
+#reviews{background:var(--bg-off)}
+.reviews-header{text-align:center;margin-bottom:48px}
+.reviews-stars{color:var(--gold);font-size:1.4rem;letter-spacing:3px;margin-bottom:6px}
+.reviews-rating{font-family:'Bebas Neue',sans-serif;font-size:2.5rem;color:var(--text)}
+.reviews-count{color:var(--text-light);font-size:.85rem;margin-top:2px}
+.reviews-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;max-width:1100px;margin:0 auto}
+.review-card{background:#fff;border:1px solid var(--border-light);border-radius:16px;padding:28px;opacity:0;transform:translateY(16px);transition:opacity .5s ease,transform .5s ease}
+.review-card.visible{opacity:1;transform:translateY(0)}
+.review-stars{color:var(--gold);font-size:.85rem;letter-spacing:2px;margin-bottom:10px}
+.review-text{font-size:.92rem;color:var(--text-mid);line-height:1.6;margin-bottom:14px;font-style:italic}
+.review-author{font-weight:700;font-size:.82rem;color:var(--text)}
+.review-source{font-size:.7rem;color:var(--text-light);margin-top:2px}
+
+/* CTA */
+#cta{background:var(--bg);text-align:center}
+.cta-content h2{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.5rem,6vw,4.5rem);letter-spacing:2px;text-transform:uppercase;margin-bottom:16px;color:var(--text)}
+.cta-content>p{color:var(--text-mid);max-width:440px;margin:0 auto 36px;line-height:1.6}
+.btn-large{font-size:1.05rem;padding:18px 48px}
+.cta-address{margin-top:20px;color:var(--text-light);font-size:.88rem}
+
+/* FOOTER */
+footer{background:var(--bg-dark);color:#fff;padding:64px 32px 40px}
+.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:40px;max-width:1100px;margin:0 auto 40px}
+.footer-brand svg{width:38px;height:auto}
+.footer-brand p{color:rgba(255,255,255,.4);font-size:.82rem;line-height:1.65;margin-top:14px}
+.footer-col h4{font-size:.72rem;text-transform:uppercase;letter-spacing:1.5px;color:rgba(255,255,255,.3);margin-bottom:14px}
+.footer-col a{display:block;color:rgba(255,255,255,.5);font-size:.86rem;padding:3px 0;transition:color .3s}
+.footer-col a:hover{color:#fff}
+.footer-bottom{text-align:center;padding-top:32px;border-top:1px solid rgba(255,255,255,.06);max-width:1100px;margin:0 auto}
+.footer-wordmark svg{height:20px;width:auto;opacity:.25}
+.footer-copy{color:rgba(255,255,255,.25);font-size:.72rem;margin-top:10px}
+
+/* CHATBOT */
+.chatbot-widget{position:fixed;bottom:24px;right:24px;z-index:9000}
+.chatbot-btn{width:60px;height:60px;border-radius:50%;background:var(--green);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 24px rgba(var(--green-rgb),.35);transition:all .3s;overflow:hidden}
+.chatbot-btn:hover{transform:scale(1.08);box-shadow:0 6px 32px rgba(var(--green-rgb),.5)}
+.chatbot-btn img{width:100%;height:100%;object-fit:cover;object-position:center top}
+.chatbot-pulse{position:absolute;width:60px;height:60px;border-radius:50%;border:2px solid var(--green);animation:pulse 2s infinite;pointer-events:none}
+@keyframes pulse{0%{transform:scale(1);opacity:.4}100%{transform:scale(1.8);opacity:0}}
+.chatbot-pulse{animation-duration:3.5s}
+.chatbot-label{position:absolute;bottom:68px;right:0;background:#fff;border:1px solid var(--border);border-radius:12px 12px 4px 12px;padding:10px 14px;font-size:.82rem;color:var(--text);box-shadow:0 4px 16px rgba(0,0,0,.08);opacity:0;transform:translateY(6px);transition:all .3s;pointer-events:none;white-space:nowrap}
+.chatbot-widget:hover .chatbot-label{opacity:1;transform:translateY(0)}
+.chatbot-label strong{color:var(--green)}
+
+/* CHAT PANEL */
+.chat-panel{position:fixed;bottom:96px;right:24px;width:380px;max-height:540px;background:#fff;border:1px solid var(--border);border-radius:20px;z-index:9001;display:none;flex-direction:column;overflow:hidden;box-shadow:0 12px 48px rgba(0,0,0,.12)}
+.chat-panel.open{display:flex}
+.chat-header{padding:16px 20px;background:var(--green);color:#fff;display:flex;align-items:center;gap:12px}
+.chat-header-avatar{width:36px;height:36px;border-radius:50%;overflow:hidden;flex-shrink:0;border:2px solid rgba(255,255,255,.2)}
+.chat-header-avatar img{width:100%;height:100%;object-fit:cover}
+.chat-header-info{flex:1}
+.chat-header-name{font-weight:600;font-size:.9rem}
+.chat-header-status{font-size:.7rem;opacity:.7}
+.chat-close{background:none;border:none;color:rgba(255,255,255,.6);cursor:pointer;font-size:1.3rem;padding:4px;transition:color .2s}
+.chat-close:hover{color:#fff}
+.chat-messages{flex:1;overflow-y:auto;padding:16px 18px;display:flex;flex-direction:column;gap:10px;min-height:300px;background:var(--bg-off)}
+.chat-msg{max-width:85%;padding:11px 15px;border-radius:16px;font-size:.86rem;line-height:1.5}
+.chat-msg.bot{background:#fff;border:1px solid var(--border-light);color:var(--text);align-self:flex-start;border-bottom-left-radius:4px}
+.chat-msg.user{background:var(--green);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.chat-input-wrap{padding:12px 14px;border-top:1px solid var(--border);display:flex;gap:8px;background:#fff}
+.chat-input{flex:1;background:var(--bg-off);border:1px solid var(--border);border-radius:12px;padding:10px 14px;color:var(--text);font-size:.86rem;font-family:'Archivo',sans-serif;outline:none;transition:border-color .3s}
+.chat-input:focus{border-color:var(--green)}
+.chat-input::placeholder{color:var(--text-light)}
+.chat-send{background:var(--green);border:none;border-radius:10px;width:40px;height:40px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s;flex-shrink:0}
+.chat-send:hover{background:var(--green-light)}
+.chat-send svg{width:18px;height:18px;fill:#fff}
+
+/* RESPONSIVE */
+@media(max-width:1024px){.scroll-animation{height:380vh}.product-grid{grid-template-columns:repeat(3,1fr)}.booking-inner{grid-template-columns:1fr}.booking-img{max-height:360px}.footer-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:768px){.scroll-animation{height:320vh}.nav-links{display:none}.annotation-card{bottom:1.5vh;left:2vw;right:2vw;max-width:none;padding:12px 16px;display:flex;align-items:center;gap:10px;border-radius:12px}.annotation-card .card-desc{display:none}.annotation-card .card-number{margin-bottom:0}.product-grid{grid-template-columns:repeat(2,1fr);gap:12px}.specs-grid{grid-template-columns:repeat(2,1fr);gap:28px}.spec-number{font-size:2.5rem}.reviews-grid{grid-template-columns:1fr}.insta-reel{flex:0 0 260px}.footer-grid{grid-template-columns:1fr;text-align:center}.section-pad{padding:72px 20px}.chat-panel{right:12px;left:12px;width:auto;bottom:88px}}
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="loader-content">
+    <div class="loader-logo"><svg width="72" height="68" viewBox="0 0 2411 2274" fill="none"><rect width="2411" height="2274" rx="5" fill="#074B3B"/><path d="M1613.52 449C1611.79 449 1610.19 449.89 1609.28 451.353L1210.73 1090.16C1208.77 1093.3 1204.2 1093.3 1202.24 1090.16L803.74 451.354C802.826 449.89 801.223 449 799.497 449H458C455.239 449 453 451.239 453 454V1819C453 1821.76 455.239 1824 458 1824H801.206C803.968 1824 806.206 1821.76 806.206 1819V1165.81C806.206 1159.91 814.644 1158.88 816.06 1164.61L978.009 1820C978.561 1822.24 980.563 1823.8 982.861 1823.8L1433.32 1824C1435.63 1824 1437.64 1822.41 1438.18 1820.16L1598.86 1146.44C1600.24 1140.68 1608.73 1141.67 1608.73 1147.6V1819C1608.73 1821.76 1610.97 1824 1613.73 1824H1953C1955.76 1824 1958 1821.76 1958 1819V454C1958 451.239 1955.76 449 1953 449H1613.52Z" fill="white"/><path d="M942.309 456.601C940.28 453.269 942.679 449 946.58 449H1465.79C1469.69 449 1472.09 453.272 1470.06 456.604L1210.21 882.523C1208.27 885.719 1203.62 885.717 1201.68 882.519L942.309 456.601Z" fill="white"/></svg></div>
+    <p class="loader-text">Candy, candy...</p>
+    <div class="loader-bar-track"><div class="loader-bar-fill" id="loaderBar"></div></div>
+  </div>
+</div>
+
+<div id="scrollProgress"></div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo"><svg width="34" height="32" viewBox="0 0 2411 2274" fill="none"><rect width="2411" height="2274" rx="5" fill="#074B3B"/><path d="M1613.52 449C1611.79 449 1610.19 449.89 1609.28 451.353L1210.73 1090.16C1208.77 1093.3 1204.2 1093.3 1202.24 1090.16L803.74 451.354C802.826 449.89 801.223 449 799.497 449H458C455.239 449 453 451.239 453 454V1819C453 1821.76 455.239 1824 458 1824H801.206C803.968 1824 806.206 1821.76 806.206 1819V1165.81C806.206 1159.91 814.644 1158.88 816.06 1164.61L978.009 1820C978.561 1822.24 980.563 1823.8 982.861 1823.8L1433.32 1824C1435.63 1824 1437.64 1822.41 1438.18 1820.16L1598.86 1146.44C1600.24 1140.68 1608.73 1141.67 1608.73 1147.6V1819C1608.73 1821.76 1610.97 1824 1613.73 1824H1953C1955.76 1824 1958 1821.76 1958 1819V454C1958 451.239 1955.76 449 1953 449H1613.52Z" fill="white"/><path d="M942.309 456.601C940.28 453.269 942.679 449 946.58 449H1465.79C1469.69 449 1472.09 453.272 1470.06 456.604L1210.21 882.523C1208.27 885.719 1203.62 885.717 1201.68 882.519L942.309 456.601Z" fill="white"/></svg><span>Mandy</span></a>
+    <div class="nav-links">
+      <a href="#products">Nyheter</a>
+      <a href="#brands">Merker</a>
+      <a href="#booking">Dress &amp; Smoking</a>
+      <a href="#instagram">@mandynorge</a>
+      <a href="#products" class="nav-cta">Handle nå</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg-img"></div>
+  <div class="hero-bg-gradient"></div>
+  <div class="hero-content">
+    <h1 class="hero-title">Velkommen<span class="candy">til Mandy</span></h1>
+    <p class="hero-sub">Herreklær håndplukket av Candyman. 50+ merker, fra gågata i Sarpsborg til hele Norge.</p>
+    <div class="hero-buttons">
+      <a href="#products" class="btn btn-green">Handle nå</a>
+      <a href="#brands" class="btn btn-outline">Se merkene</a>
+    </div>
+    <div class="scroll-hint"><span>Scroll for å utforske</span><div class="scroll-arrow"></div></div>
+  </div>
+</section>
+
+<!-- SCROLL ANIMATION -->
+<section class="scroll-animation">
+  <div class="scroll-fade-in"></div>
+  <div class="scroll-fade-out"></div>
+  <div class="scroll-sticky">
+    <canvas id="frameCanvas"></canvas>
+    <div class="annotation-card" data-show="0.08" data-hide="0.30">
+      <div class="card-number">01</div>
+      <div class="card-body"><h3 class="card-title">Håndplukket av Candyman</h3><p class="card-desc">Hvert plagg er valgt ut av Christoffer selv. Ingen fyllprodukter — bare det beste fra 50+ merker.</p></div>
+    </div>
+    <div class="annotation-card" data-show="0.35" data-hide="0.58">
+      <div class="card-number">02</div>
+      <div class="card-body"><h3 class="card-title">Hele garderoben, ett sted</h3><p class="card-desc">Jakker, gensere, dresser, jeans, sko — alt fra Patagonia og Barbour til Holzweiler og Sail Racing.</p></div>
+    </div>
+    <div class="annotation-card" data-show="0.63" data-hide="0.88">
+      <div class="card-number">03</div>
+      <div class="card-body"><h3 class="card-title">Fra Sarpsborg til hele Norge</h3><p class="card-desc">Folk reiser fra hele landet for å handle hos oss. Eller handle online — gratis frakt over 1.400 kr.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- BRANDS -->
+<section id="brands">
+  <div class="brands-label">Våre merker</div>
+  <div class="brands-track">
+    <img class="brand-logo" src="https://www.patagonia.com/media/SPA-sitefailover/sitedownpage/images/patagonia-logo.png" alt="Patagonia" height="28">
+    <img class="brand-logo" src="https://www.barbour.com/on/demandware.static/Sites-barbour-row-Site/-/default/dwf7d56153/images/logo.svg" alt="Barbour" height="28">
+    <span class="brand-text">HOLZWEILER</span>
+    <img class="brand-logo" src="https://api.sailracing.com/storage/srlogo.png" alt="Sail Racing" height="28">
+    <img class="brand-logo" src="https://cdn.shopify.com/s/files/1/0644/9846/7028/files/UBRlogo.svg" alt="UBR" height="28">
+    <span class="brand-text">TIGER OF SWEDEN</span>
+    <img class="brand-logo" src="https://cdn.sanity.io/images/dp1tzzv2/production/ccebfde846f703b15c1c2891ec77fe1f5040286c-887x217.png?auto=format&fit=max&q=75&w=300" alt="Les Deux" height="28">
+    <span class="brand-text">OSCAR JACOBSON</span>
+    <span class="brand-text">J.LINDEBERG</span>
+    <img class="brand-logo" src="https://assets.etonshirts.com/m/33ec510538357645/Large_JPG-Eton-Logo-Vector.jpg" alt="Eton" height="28">
+    <img class="brand-logo" src="https://www.hestragloves.com/site-selectors/assets/images/logo.svg" alt="Hestra" height="28">
+    <span class="brand-text">VEJA</span>
+    <span class="brand-text">LIVID</span>
+    <span class="brand-text">GRAN SASSO</span>
+    <span class="brand-text">REPLAY</span>
+    <!-- Duplicate for seamless loop -->
+    <img class="brand-logo" src="https://www.patagonia.com/media/SPA-sitefailover/sitedownpage/images/patagonia-logo.png" alt="Patagonia" height="28">
+    <img class="brand-logo" src="https://www.barbour.com/on/demandware.static/Sites-barbour-row-Site/-/default/dwf7d56153/images/logo.svg" alt="Barbour" height="28">
+    <span class="brand-text">HOLZWEILER</span>
+    <img class="brand-logo" src="https://api.sailracing.com/storage/srlogo.png" alt="Sail Racing" height="28">
+    <img class="brand-logo" src="https://cdn.shopify.com/s/files/1/0644/9846/7028/files/UBRlogo.svg" alt="UBR" height="28">
+    <span class="brand-text">TIGER OF SWEDEN</span>
+    <img class="brand-logo" src="https://cdn.sanity.io/images/dp1tzzv2/production/ccebfde846f703b15c1c2891ec77fe1f5040286c-887x217.png?auto=format&fit=max&q=75&w=300" alt="Les Deux" height="28">
+    <span class="brand-text">OSCAR JACOBSON</span>
+    <span class="brand-text">J.LINDEBERG</span>
+    <img class="brand-logo" src="https://assets.etonshirts.com/m/33ec510538357645/Large_JPG-Eton-Logo-Vector.jpg" alt="Eton" height="28">
+    <img class="brand-logo" src="https://www.hestragloves.com/site-selectors/assets/images/logo.svg" alt="Hestra" height="28">
+    <span class="brand-text">VEJA</span>
+    <span class="brand-text">LIVID</span>
+    <span class="brand-text">GRAN SASSO</span>
+    <span class="brand-text">REPLAY</span>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section id="products">
+  <div class="section-pad">
+    <h2 class="section-title">Candymans favoritter</h2>
+    <p class="section-sub">Håndplukket av Christoffer. Disse plaggene er candy, candy.</p>
+    <div class="product-grid">
+      <a href="https://www.mandy.no/products/patagonia-down-sweater-black" class="product-card" target="_blank"><div class="product-card-img"><img src="https://www.mandy.no/cdn/shop/files/51a7e05f-d784-4af4-a88c-44e5afb5ea0a.png?v=1773993726&width=720" alt="Patagonia Down Sweater" loading="lazy"><span class="product-badge">Nyhet</span></div><div class="product-card-body"><div class="product-brand">Patagonia</div><div class="product-name">Down Sweater — Black</div><div class="product-price">4 299 kr</div></div></a>
+      <a href="https://www.mandy.no/products/patagonia-nano-puff-vest-old-growth-green" class="product-card" target="_blank"><div class="product-card-img"><img src="https://www.mandy.no/cdn/shop/files/8abe3966-5238-4063-8a18-e9c40a5a733e.png?v=1773994448&width=720" alt="Patagonia Nano Puff Vest" loading="lazy"><span class="product-badge">Nyhet</span></div><div class="product-card-body"><div class="product-brand">Patagonia</div><div class="product-name">Nano Puff Vest — Old Growth Green</div><div class="product-price">2 799 kr</div></div></a>
+      <a href="https://www.mandy.no/products/8629834-barbour-ashby-casual" class="product-card" target="_blank"><div class="product-card-img"><img src="https://www.mandy.no/cdn/shop/files/9fb2ab5b-b65e-44cd-8fec-944de196a7eb.png?v=1770384184&width=720" alt="Barbour Ashby" loading="lazy"></div><div class="product-card-body"><div class="product-brand">Barbour</div><div class="product-name">Ashby Casual Jacket</div><div class="product-price">3 099 kr</div></div></a>
+      <a href="https://www.mandy.no/products/12503222-ashby-casual-jacket" class="product-card" target="_blank"><div class="product-card-img"><img src="https://www.mandy.no/cdn/shop/files/c52526e5-8b87-441e-9274-cec1c4e3f6f9.png?v=1770394986&width=720" alt="Barbour Ashby Navy" loading="lazy"></div><div class="product-card-body"><div class="product-brand">Barbour</div><div class="product-name">Ashby Casual Jacket — Navy</div><div class="product-price">3 099 kr</div></div></a>
+      <a href="https://www.mandy.no/products/11005396-anthem-flora-crew" class="product-card" target="_blank"><div class="product-card-img"><img src="https://www.mandy.no/cdn/shop/files/anthem-flora-crew-202128.jpg?v=1755782961&width=720" alt="Holzweiler Anthem Flora" loading="lazy"><span class="product-badge sale">-50%</span></div><div class="product-card-body"><div class="product-brand">Holzweiler</div><div class="product-name">Anthem Flora Crew</div><div class="product-price"><span class="original">2 500 kr</span><span class="sale-price">1 250 kr</span></div></div></a>
+      <a href="https://www.mandy.no/products/11705072-arvy-landscape-crew" class="product-card" target="_blank"><div class="product-card-img"><img src="https://www.mandy.no/cdn/shop/files/1fa72e96-c47a-4b35-ad9b-43c1b8f76403.png?v=1757508011&width=720" alt="Holzweiler Arvy" loading="lazy"><span class="product-badge sale">-30%</span></div><div class="product-card-body"><div class="product-brand">Holzweiler</div><div class="product-name">Arvy Landscape Crew</div><div class="product-price"><span class="original">3 200 kr</span><span class="sale-price">2 240 kr</span></div></div></a>
+      <a href="https://www.mandy.no/products/patagonia-cap-cool-daily-ls-limestone-yellow" class="product-card" target="_blank"><div class="product-card-img"><img src="https://www.mandy.no/cdn/shop/files/4d8294e7-6415-4502-9337-0117cb280731.png?v=1773994449&width=720" alt="Patagonia Cap Cool Daily" loading="lazy"><span class="product-badge">Nyhet</span></div><div class="product-card-body"><div class="product-brand">Patagonia</div><div class="product-name">Cap Cool Daily L/S</div><div class="product-price">999 kr</div></div></a>
+      <a href="https://www.mandy.no/products/10676869-barkel" class="product-card" target="_blank"><div class="product-card-img"><img src="https://www.mandy.no/cdn/shop/files/barkle-beige-check-207842.webp?v=1737544569&width=720" alt="Livid Barkle" loading="lazy"><span class="product-badge sale">-50%</span></div><div class="product-card-body"><div class="product-brand">Livid</div><div class="product-name">Barkle Beige Check</div><div class="product-price"><span class="original">3 999 kr</span><span class="sale-price">1 999 kr</span></div></div></a>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section id="booking">
+  <div class="section-pad">
+    <div class="booking-inner">
+      <div class="booking-img"><img src="candyman-store.jpg" alt="Candyman i butikken"></div>
+      <div class="booking-text">
+        <h2>Book tid for<br>dress &amp; smoking</h2>
+        <p>Vi er spesialister på dresser og smokinger. Christoffer guider deg gjennom hele prosessen — fra stoffvalg til perfekt passform.</p>
+        <ul class="booking-features">
+          <li>Personlig veiledning med Candyman</li>
+          <li>Stort utvalg i dress, smoking og tilbehør</li>
+          <li>Perfekt for bryllup, konfirmasjon og galla</li>
+          <li>Over 30 års erfaring med herreklær</li>
+        </ul>
+        <a href="mailto:mail@mandy.no?subject=Booking%20dress%2Fsmoking" class="btn-white">Book time nå</a>
+        <p class="booking-contact">Eller ring oss: <strong>69 16 90 00</strong></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INSTAGRAM -->
+<section id="instagram">
+  <div class="section-pad">
+    <h2 class="section-title">@mandynorge</h2>
+    <div class="insta-header">
+      <span class="insta-handle">Følg oss for daglige candy-tips</span>
+      <span class="insta-badge">29K+ følgere</span>
+    </div>
+    <div class="insta-reels">
+      <div class="insta-reel"><iframe src="https://www.instagram.com/reel/DWRTY8JCMEU/embed/" allowtransparency="true" allowfullscreen="true" loading="lazy"></iframe></div>
+      <div class="insta-reel"><iframe src="https://www.instagram.com/reel/DWO6HwbDaeJ/embed/" allowtransparency="true" allowfullscreen="true" loading="lazy"></iframe></div>
+      <div class="insta-reel"><iframe src="https://www.instagram.com/reel/DWHL4rSDRXZ/embed/" allowtransparency="true" allowfullscreen="true" loading="lazy"></iframe></div>
+      <div class="insta-reel"><iframe src="https://www.instagram.com/reel/DV_WeXDiPb6/embed/" allowtransparency="true" allowfullscreen="true" loading="lazy"></iframe></div>
+      <div class="insta-reel"><iframe src="https://www.instagram.com/reel/DV840ZSCPkG/embed/" allowtransparency="true" allowfullscreen="true" loading="lazy"></iframe></div>
+      <div class="insta-reel"><iframe src="https://www.instagram.com/reel/DV1MocrCB_g/embed/" allowtransparency="true" allowfullscreen="true" loading="lazy"></iframe></div>
+    </div>
+    <div class="insta-cta"><a href="https://www.instagram.com/mandynorge/" target="_blank">Følg @mandynorge på Instagram &rarr;</a></div>
+  </div>
+</section>
+
+<!-- SPECS -->
+<section id="specs">
+  <div class="section-pad">
+    <div class="specs-grid">
+      <div class="spec-item" data-target="50" data-suffix="+"><span class="spec-number">0</span><span class="spec-label">Merker</span></div>
+      <div class="spec-item" data-target="2000" data-suffix="+"><span class="spec-number">0</span><span class="spec-label">Ordre levert</span></div>
+      <div class="spec-item" data-target="100" data-suffix="+"><span class="spec-number">0</span><span class="spec-label">Kommuner</span></div>
+      <div class="spec-item" data-target="30" data-suffix="+"><span class="spec-number">0</span><span class="spec-label">Års erfaring</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="section-pad">
+    <div class="reviews-header">
+      <div class="reviews-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+      <div class="reviews-rating">4.9 / 5</div>
+      <div class="reviews-count">Google-anmeldelser</div>
+    </div>
+    <div class="reviews-grid">
+      <div class="review-card"><div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p class="review-text">"Den beste klesforretningen i Sarpsborg! Utrolig god service og Christoffer finner alltid noe som passer perfekt."</p><div class="review-author">Thomas H.</div><div class="review-source">Google</div></div>
+      <div class="review-card"><div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p class="review-text">"Kjørte fra Oslo etter å ha sett TikTok-videoene. Ble ikke skuffet! Fantastisk utvalg og personlig service."</p><div class="review-author">Erik S.</div><div class="review-source">Google</div></div>
+      <div class="review-card"><div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p class="review-text">"Fikk hjelp til perfekt dress til bryllupet. Christoffer er en legende — candy, candy!"</p><div class="review-author">Magnus L.</div><div class="review-source">Google</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta">
+  <div class="section-pad">
+    <div class="cta-content">
+      <h2>Det er candy, candy<br>med ny garderobe</h2>
+      <p>Besøk oss i gågata i Sarpsborg eller handle online. Gratis frakt over 1.400 kr.</p>
+      <a href="#products" class="btn btn-green btn-large">Handle nå</a>
+      <p class="cta-address">St. Marie gate 84, 1706 Sarpsborg</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand"><svg width="38" height="36" viewBox="0 0 2411 2274" fill="none"><rect width="2411" height="2274" rx="5" fill="#074B3B"/><path d="M1613.52 449C1611.79 449 1610.19 449.89 1609.28 451.353L1210.73 1090.16C1208.77 1093.3 1204.2 1093.3 1202.24 1090.16L803.74 451.354C802.826 449.89 801.223 449 799.497 449H458C455.239 449 453 451.239 453 454V1819C453 1821.76 455.239 1824 458 1824H801.206C803.968 1824 806.206 1821.76 806.206 1819V1165.81C806.206 1159.91 814.644 1158.88 816.06 1164.61L978.009 1820C978.561 1822.24 980.563 1823.8 982.861 1823.8L1433.32 1824C1435.63 1824 1437.64 1822.41 1438.18 1820.16L1598.86 1146.44C1600.24 1140.68 1608.73 1141.67 1608.73 1147.6V1819C1608.73 1821.76 1610.97 1824 1613.73 1824H1953C1955.76 1824 1958 1821.76 1958 1819V454C1958 451.239 1955.76 449 1953 449H1613.52Z" fill="white"/><path d="M942.309 456.601C940.28 453.269 942.679 449 946.58 449H1465.79C1469.69 449 1472.09 453.272 1470.06 456.604L1210.21 882.523C1208.27 885.719 1203.62 885.717 1201.68 882.519L942.309 456.601Z" fill="white"/></svg><p>Herreklær i Sarpsborg siden 1978.<br>St. Marie gate 84, 1706 Sarpsborg<br>69 16 90 00 &middot; mail@mandy.no</p></div>
+    <div class="footer-col"><h4>Om Mandy</h4><a href="#">Vår historie</a><a href="#">Våre merker</a><a href="#booking">Dress &amp; Smoking</a></div>
+    <div class="footer-col"><h4>Hjelp</h4><a href="#">Ofte stilte spørsmål</a><a href="#">Retur &amp; bytte</a><a href="mailto:mail@mandy.no">Kontakt oss</a></div>
+    <div class="footer-col"><h4>Følg oss</h4><a href="https://www.instagram.com/mandynorge/" target="_blank">Instagram</a><a href="https://www.tiktok.com/@mandynorge" target="_blank">TikTok</a><a href="https://www.facebook.com/mandynorge/" target="_blank">Facebook</a></div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-wordmark"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 3768 847" height="20"><path fill="white" d="M205 667.4V261L197 197H390.6L531.4 477L675.4 197H858.6V667.4H705.8V397.8H697L663.4 484.2L605 667.4H459.4L398.6 484.2L365.8 397.8H357.8V667.4H205Z"/><path fill="white" d="M929.242 667.4L1163.64 197H1371.64L1605.24 667.4H1433.24L1394.04 581.8H1141.24L1097.24 667.4H929.242ZM1185.24 471.4H1349.24L1271.64 301H1263.64L1185.24 471.4Z"/><path fill="white" d="M1683.91 667.4V261L1675.91 197H1823.11L2048.71 425.8L2079.91 461H2088.71V197H2242.31V667.4H2108.71L1876.71 436.2L1845.51 398.6H1837.51V667.4H1683.91Z"/><path fill="white" d="M2378.44 667.4V261L2370.44 197H2741.64C2806.17 197 2854.44 209.8 2886.44 235.4C2918.97 261 2935.24 301 2935.24 355.4V508.2C2935.24 563.667 2919.24 604.2 2887.24 629.8C2855.24 654.867 2806.7 667.4 2741.64 667.4H2378.44ZM2534.44 557H2717.64C2758.7 557 2779.5 538.067 2780.04 500.2V361.8C2780.04 346.333 2775.5 333.267 2766.44 322.6C2757.37 311.4 2741.1 305.8 2717.64 305.8H2534.44V557Z"/><path fill="white" d="M3179.88 667.4V473L2946.28 197H3139.08L3218.28 306.6L3255.08 365H3263.08L3299.88 306.6L3377.48 197H3570.28L3539.08 245L3334.28 476.2V667.4H3179.88Z"/><path fill="#074B3B" d="M533 347L453 197H613L533 347Z"/></svg></div>
+    <p class="footer-copy">&copy; 2026 Mandy AS (Org.nr. 916 168 705). Alle rettigheter reservert.</p>
+  </div>
+</footer>
+
+<!-- CANDYMAN HELPER -->
+<div class="candy-helper" id="candyHelper">
+  <div class="candy-helper-text">Trenger hjelp med outfit?<br><strong>Candyman</strong> finner det for deg!</div>
+  <div class="candy-helper-arrow">
+    <svg viewBox="0 0 90 90">
+      <path class="trail" d="M25,2 C5,8 0,30 20,38 C42,47 58,20 38,18 C18,16 12,42 30,52 C48,62 62,70 58,82"/>
+      <polygon class="arrowhead" points="-4,-3 4,0 -4,3" fill="#074B3B"/>
+    </svg>
+  </div>
+</div>
+
+<!-- CHATBOT -->
+<div class="chatbot-widget" id="chatWidget">
+  <div class="chatbot-label">Hei! <strong>Spør Candyman</strong></div>
+  <div class="chatbot-pulse"></div>
+  <button class="chatbot-btn" id="chatToggle"><img src="candyman-icon.png" alt="Candyman"></button>
+</div>
+<div class="chat-panel" id="chatPanel">
+  <div class="chat-header">
+    <div class="chat-header-avatar"><img src="candyman-icon.png" alt="Candyman"></div>
+    <div class="chat-header-info"><div class="chat-header-name">Candyman</div><div class="chat-header-status">Online</div></div>
+    <button class="chat-close" id="chatClose">&times;</button>
+  </div>
+  <div class="chat-messages" id="chatMessages">
+    <div class="chat-msg bot">Hei hei! Det er Candyman her. Leter du etter noe spesielt — jakke, dress, genser? Eller trenger du tips? Bare spør!</div>
+  </div>
+  <div class="chat-input-wrap">
+    <input type="text" class="chat-input" id="chatInput" placeholder="Skriv en melding...">
+    <button class="chat-send" id="chatSend"><svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg></button>
+  </div>
+</div>
+
+<script>
+/* FRAMES */
+const FC=89,frames=[],canvas=document.getElementById('frameCanvas'),ctx=canvas.getContext('2d');
+let loaded=0,curFrame=-1,ticking=false;
+const loaderBar=document.getElementById('loaderBar'),loader=document.getElementById('loader');
+
+function resizeCanvas(){const d=devicePixelRatio||1;canvas.width=innerWidth*d;canvas.height=innerHeight*d;canvas.style.width=innerWidth+'px';canvas.style.height=innerHeight+'px';if(curFrame>=0)drawFrame(curFrame)}
+function drawFrame(i){const img=frames[i];if(!img||!img.complete)return;const cw=canvas.width,ch=canvas.height;ctx.clearRect(0,0,cw,ch);const ir=img.naturalWidth/img.naturalHeight,cr=cw/ch;let dw,dh;if(cr>ir){dh=ch;dw=ch*ir}else{dw=cw;dh=cw/ir}ctx.drawImage(img,(cw-dw)/2,(ch-dh)/2,dw,dh)}
+function onLoaded(){loader.style.opacity='0';setTimeout(()=>loader.style.display='none',600);resizeCanvas();drawFrame(0);curFrame=0}
+for(let i=1;i<=FC;i++){const img=new Image();img.src=`frames/frame_${String(i).padStart(4,'0')}.jpg`;img.onload=()=>{loaded++;loaderBar.style.width=(loaded/FC*100)+'%';if(loaded===FC)onLoaded()};frames.push(img)}
+addEventListener('resize',resizeCanvas);resizeCanvas();
+
+/* CARDS */
+const cards=document.querySelectorAll('.annotation-card'),zones=[];
+cards.forEach(c=>zones.push({show:+c.dataset.show,hide:+c.dataset.hide}));
+function updateCards(p){cards.forEach((c,i)=>{const z=zones[i];c.classList.toggle('visible',p>=z.show&&p<=z.hide)})}
+
+/* SCROLL */
+const sp=document.getElementById('scrollProgress'),nav=document.getElementById('navbar');
+addEventListener('scroll',()=>{const t=document.body.scrollHeight-innerHeight;sp.style.width=(scrollY/t*100)+'%';nav.classList.toggle('scrolled',scrollY>40);if(!ticking){requestAnimationFrame(()=>{const s=document.querySelector('.scroll-animation'),r=s.getBoundingClientRect(),sh=s.offsetHeight-innerHeight,p=Math.min(1,Math.max(0,-r.top/sh)),fi=Math.min(FC-1,Math.floor(p*FC));if(fi!==curFrame&&fi>=0){curFrame=fi;drawFrame(fi)}updateCards(p);ticking=false});ticking=true}},{passive:true});
+
+/* SPECS */
+function easeOut(t){return t===1?1:1-Math.pow(2,-10*t)}
+function countUp(el,target,suf,dur){dur=dur||2000;const st=performance.now();function u(n){const p=Math.min((n-st)/dur,1),c=easeOut(p)*target;el.textContent=(target%1===0?Math.floor(c):c.toFixed(1))+suf;if(p<1)requestAnimationFrame(u);else el.textContent=target+suf}requestAnimationFrame(u)}
+const specObs=new IntersectionObserver(e=>{e.forEach(en=>{if(en.isIntersecting){en.target.querySelectorAll('.spec-item').forEach((it,i)=>{setTimeout(()=>countUp(it.querySelector('.spec-number'),+it.dataset.target,it.dataset.suffix||''),i*200)});specObs.unobserve(en.target)}})},{threshold:.3});
+specObs.observe(document.getElementById('specs'));
+
+/* REVIEWS */
+const revObs=new IntersectionObserver(e=>{e.forEach(en=>{if(en.isIntersecting){en.target.querySelectorAll('.review-card').forEach((c,i)=>{setTimeout(()=>c.classList.add('visible'),i*150)});revObs.unobserve(en.target)}})},{threshold:.2});
+revObs.observe(document.getElementById('reviews'));
+
+/* Instagram embeds are loaded via iframes - no JS needed */
+
+/* CHATBOT */
+const chatToggle=document.getElementById('chatToggle'),chatPanel=document.getElementById('chatPanel'),chatClose=document.getElementById('chatClose'),chatInput=document.getElementById('chatInput'),chatSend=document.getElementById('chatSend'),chatMessages=document.getElementById('chatMessages');
+const candyHelper=document.getElementById('candyHelper');
+let chatOpened=false;
+chatToggle.onclick=()=>{chatPanel.classList.toggle('open');if(chatPanel.classList.contains('open')){chatInput.focus();chatOpened=true;document.querySelector('.chatbot-pulse').style.display='none';document.querySelector('.chatbot-label').style.display='none';candyHelper.classList.add('hidden')}};
+// Show helper at top, hide when scrolled
+addEventListener('scroll',()=>{if(chatOpened)return;if(scrollY<300){candyHelper.classList.remove('hidden')}else{candyHelper.classList.add('hidden')}},{passive:true});
+chatClose.onclick=()=>chatPanel.classList.remove('open');
+
+function addMsg(t,bot){const d=document.createElement('div');d.className='chat-msg '+(bot?'bot':'user');d.innerHTML=t;chatMessages.appendChild(d);chatMessages.scrollTop=chatMessages.scrollHeight}
+function typing(){const d=document.createElement('div');d.className='chat-msg bot';d.id='typing';d.style.opacity='.5';d.textContent='skriver...';chatMessages.appendChild(d);chatMessages.scrollTop=chatMessages.scrollHeight}
+function untype(){const t=document.getElementById('typing');if(t)t.remove()}
+
+function reply(msg){
+  const m=msg.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+  if(/^(hei|hallo|heia|yo|heisann|morn|god)/.test(m)) return 'Hei hei! Candy, candy! Hva leter du etter i dag? Jeg kan hjelpe med alt fra jakker og gensere til dress og konfirmasjon.';
+  if(/patagonia/.test(m)) return 'Patagonia er endelig hos oss! Down Sweater (4.299 kr), Nano Puff Vest (2.799 kr), Better Sweater og Cap Cool Daily. Bærekraftig og skikkelig bra kvalitet. Det er candy, candy!';
+  if(/barbour/.test(m)) return 'Barbour — en ekte klassiker! Ashby Casual er bestselgeren vår fra 2.900 kr. Voksjakker som varer i årevis. Vi har flere farger og modeller inne nå.';
+  if(/holzweiler/.test(m)) return 'Holzweiler leverer skikkelig candy denne sesongen! Argyle Shirt (2.500 kr) og Arvy Landscape Crew er veldig populære akkurat nå.';
+  if(/sail racing/.test(m)) return 'Sail Racing — premium seilklær og dunjakker. Race Down Jacket er en favoritt. Perfekt for deg som liker sporty og stilig.';
+  if(/tiger/.test(m)) return 'Tiger of Sweden er candy for den dressy looken! Dresser, blazere og fine bukser. Vil du booke en time for prøving?';
+  if(/jakke|jacket|dunjakke|voks|frakk|ytter|boble/.test(m)) return 'Jakker er mitt favorittområde! Vi har Barbour voksjakker (fra 2.900 kr), Patagonia dun (fra 2.799 kr), Sail Racing og UBR. Hva slags jakke er du ute etter — casual eller mer dressy?';
+  if(/dress|smoking|suit|tux/.test(m)) return 'Dress og smoking — det er min spesialitet! Book en time så finner vi den perfekte looken sammen. Vi har Oscar Jacobson, Tiger of Sweden og flere. Ring 69 16 90 00 eller send mail til mail@mandy.no.';
+  if(/genser|sweater|strikk|hoodie|crew|cardigan/.test(m)) return 'Gensere! Holzweiler crew necks fra 2.500 kr, Gran Sasso strikk fra Italia, og Patagonia Better Sweater er alle candy. Hva er stilen din?';
+  if(/bukse|jeans|chinos|cargo|denim/.test(m)) return 'Bukser? Livid lager noen av de beste jeansene i Norden (fra 2.300 kr). Vi har også chinos fra Les Deux og dressbukser fra Oscar Jacobson.';
+  if(/sko|sneaker|boots|stovle|veja/.test(m)) return 'Veja sneakers er bærekraftige og sykt digg. Vi har også chelsea boots for den dressy looken. Sko avslutter hele antrekket!';
+  if(/skjorte|shirt/.test(m)) return 'Eton for premium dressskjorter, Holzweiler for mer casual vibes. Hva er anledningen?';
+  if(/konfirma/.test(m)) return 'Konfirmasjon? Da MÅ du booke en time! Jeg hjelper deg med dress som sitter perfekt — vi har pakker med dress, skjorte, slips og sko. Ring 69 16 90 00!';
+  if(/bryllup|wedding/.test(m)) return 'Bryllup er den ultimate candy-anledningen! Book en time så setter vi sammen perfekt dress eller smoking — hele pakken. Ring 69 16 90 00.';
+  if(/fest|galla|nyttar/.test(m)) return 'Fest? Da trenger du noe skikkelig candy! En fresh blazer fra Oscar Jacobson eller en full dress. Fortell meg mer om anledningen.';
+  if(/frakt|send|levering|shipping/.test(m)) return 'Gratis frakt over 1.400 kr! Under det koster det 99 kr. Sendes med Posten/Bring, 2-4 virkedager. 30 dagers retur.';
+  if(/retur|bytte|angre/.test(m)) return '30 dagers returrett — ingen stress! Send tilbake og vi fikser det.';
+  if(/butikk|adresse|apningstid|besok|sarpsborg|hvor|finn/.test(m)) return 'Vi holder til i St. Marie gate 84 i Sarpsborg, rett i gågata! Man-Fre 10-18, Lør 10-16. Kom innom og si hei!';
+  if(/pris|kost|dyr|billig|budsjett/.test(m)) return 'Vi har alt fra 199 kr for tilbehør til 5.799 kr for premium jakker. Hva er budsjettet ditt?';
+  if(/gave|present/.test(m)) return 'Gavekort er alltid candy! Eller hva med Chimi solbriller (1.500 kr) eller Hestra hansker?';
+  if(/salg|tilbud|rabatt/.test(m)) return 'Vi har salg akkurat nå! Holzweiler Anthem Flora Crew ned til 1.250 kr (-50%) og Livid Barkle til halv pris.';
+  if(/merke|brand|hvilke/.test(m)) return 'Over 50 merker! De største: Patagonia, Barbour, Holzweiler, Sail Racing, Tiger of Sweden, Les Deux, Oscar Jacobson, J.Lindeberg, Eton, Veja og mange flere. Spør om et spesifikt merke!';
+  if(/book|time|avtale/.test(m)) return 'Book en time for dress/smoking via mail til mail@mandy.no eller ring 69 16 90 00. Vi tar oss god tid til å finne den perfekte looken!';
+  if(/storrelse|size|passer/.test(m)) return 'Usikker på størrelse? Kom innom butikken og prøv! Eller bestill online — gratis retur innen 30 dager.';
+  if(/takk|tusen/.test(m)) return 'Bare hyggelig! Husk — det er alltid candy, candy hos Mandy. Følg @mandynorge for daglige tips!';
+  if(/candy/.test(m)) return 'CANDY, CANDY! Du skjønner greia. Er det noe spesielt du leter etter?';
+  if(/hvem|christoffer|eier|om deg/.test(m)) return 'Jeg er Christoffer — Candyman! Driver Mandy i Sarpsborg. Familien har drevet med herreklær siden 1978. Det som driver meg er å hjelpe folk se og føle seg bra!';
+  if(/instagram|tiktok|video|folg/.test(m)) return 'Følg @mandynorge på Instagram og TikTok for daglige candy-tips! Vi legger ut nye videoer hver uke.';
+  if(/anbefal|tips|forslag|hva bor/.test(m)) return 'Hva er anledningen? Fortell meg litt om hva du trenger — hverdag, jobb, fest, bryllup? Så setter jeg sammen noe candy!';
+  const fb=['Godt spørsmål! Fortell meg mer — leter du etter jakke, genser, dress, bukser? Så finner vi noe candy!','Hm, si litt mer! Er det til deg selv eller en gave? Hverdag eller spesiell anledning?','Candy, candy! Bare si hva du er ute etter, så hjelper jeg deg. Jakker, gensere, dresser, sko — vi har det meste!'];
+  return fb[Math.floor(Math.random()*fb.length)];
+}
+
+function send(){const t=chatInput.value.trim();if(!t)return;addMsg(t,false);chatInput.value='';typing();setTimeout(()=>{untype();addMsg(reply(t),true)},600+Math.min(t.length*15,1000)+Math.random()*400)}
+chatSend.onclick=send;chatInput.onkeydown=e=>{if(e.key==='Enter')send()};
+</script>
+</body>
+</html>
